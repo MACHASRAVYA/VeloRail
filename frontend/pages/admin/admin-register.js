@@ -1,10 +1,11 @@
 
 /* =================================
    VELORAIL - ADMIN REGISTRATION
-   Connected to Spring Boot Backend
+   Connected to Deployed Spring Boot Backend
 ================================= */
 
-const API_BASE_URL = "http://localhost:8080/api";
+// Deployed Render backend URL
+const API_BASE_URL = "https://velorail-backend.onrender.com/api";
 
 const adminRegisterForm =
     document.getElementById("adminRegisterForm");
@@ -78,7 +79,7 @@ adminRegisterForm.addEventListener("submit", async function(event) {
             throw new Error(
                 data.message ||
                 data.error ||
-                "Admin registration failed."
+                `Registration failed: HTTP ${response.status}`
             );
         }
 
@@ -98,7 +99,7 @@ adminRegisterForm.addEventListener("submit", async function(event) {
         console.error("Admin registration error:", error);
 
         showMessage(
-            error.message,
+            error.message || "Unable to connect to the server.",
             "red"
         );
 
