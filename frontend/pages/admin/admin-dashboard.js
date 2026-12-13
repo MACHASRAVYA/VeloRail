@@ -3,8 +3,6 @@
 // VELORAIL ADMIN DASHBOARD
 // ========================================
 
-const API_BASE_URL = "https://velorail-backend.onrender.com/api";
-
 // Admin authentication
 const token = localStorage.getItem("token");
 const userRole = localStorage.getItem("userRole");
@@ -17,43 +15,16 @@ if (!token || userRole !== "ADMIN") {
 const adminName = localStorage.getItem("userName");
 
 if (adminName) {
-    document.getElementById("adminName").textContent = adminName;
+    const nameElement = document.getElementById("adminName");
+    if (nameElement) {
+        nameElement.textContent = adminName;
+    }
 }
 
 // ========================================
-// API REQUEST
+// ESCAPE HTML VALUES
 // ========================================
 
-async function apiRequest(endpoint) {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json"
-        }
-    });
-
-    const responseText = await response.text();
-
-    let data;
-    try {
-        data = responseText ? JSON.parse(responseText) : {};
-    } catch {
-        data = responseText;
-    }
-
-    if (!response.ok) {
-        throw new Error(
-            typeof data === "string"
-                ? data
-                : data.message || `HTTP ${response.status}`
-        );
-    }
-
-    return data;
-}
-
-// Escape HTML values
 function escapeHTML(value) {
     return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -91,7 +62,7 @@ async function loadDashboard() {
         document.getElementById("totalUsers").textContent =
             userList.length;
 
-        // Booking statistics
+        // Pending bookings
         const pendingCount = bookingList.filter(booking =>
             String(booking.bookingStatus).toUpperCase() === "WAITING"
         ).length;
@@ -99,7 +70,7 @@ async function loadDashboard() {
         document.getElementById("pendingBookings").textContent =
             pendingCount;
 
-        // Passenger account statistics
+        // Active and inactive users
         const activeCount = userList.filter(user =>
             user.enabled === true
         ).length;
@@ -118,20 +89,28 @@ async function loadDashboard() {
     } catch (error) {
         console.error("Dashboard loading error:", error);
 
-        ["totalTrains", "totalBookings", "totalUsers", "pendingBookings",
-         "activeUsers", "inactiveUsers"].forEach(id => {
+        [
+            "totalTrains",
+            "totalBookings",
+            "totalUsers",
+            "pendingBookings",
+            "activeUsers",
+            "inactiveUsers"
+        ].forEach(id => {
             const element = document.getElementById(id);
             if (element) element.textContent = "--";
         });
 
-        table.innerHTML = `
-            <tr>
-                <td colspan="5">
-                    Unable to load dashboard data:
-                    ${escapeHTML(error.message)}
-                </td>
-            </tr>
-        `;
+        if (table) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        Unable to load dashboard data:
+                        ${escapeHTML(error.message)}
+                    </td>
+                </tr>
+            `;
+        }
     }
 }
 
@@ -141,6 +120,8 @@ async function loadDashboard() {
 
 function displayBookings(bookings) {
     const table = document.getElementById("recentBookings");
+
+    if (!table) return;
 
     if (!bookings || bookings.length === 0) {
         table.innerHTML = `
@@ -153,7 +134,8 @@ function displayBookings(bookings) {
 
     const recentBookings = [...bookings]
         .sort((a, b) =>
-            new Date(b.bookingDate || 0) - new Date(a.bookingDate || 0)
+            new Date(b.bookingDate || 0) -
+            new Date(a.bookingDate || 0)
         )
         .slice(0, 5);
 
@@ -196,11 +178,13 @@ function goToScheduleManagement() {
 // ========================================
 
 function logoutAdmin() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("userId");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("userRole");
+    [
+        "token",
+        "userId",
+        "userName",
+        "userEmail",
+        "userRole"
+    ].forEach(key => localStorage.removeItem(key));
 
     window.location.href = "admin-login.html";
 }

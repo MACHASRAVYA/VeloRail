@@ -9,8 +9,6 @@
     <title>VeloRail | Admin Dashboard</title>
 
     <link rel="stylesheet" href="admin-dashboard.css">
-
-    <script src="auth-guard.js"></script>
 </head>
 
 <body>
@@ -114,7 +112,6 @@
             <div class="table-wrapper">
 
                 <table>
-
                     <thead>
                         <tr>
                             <th>Booking ID</th>
@@ -130,7 +127,6 @@
                             <td colspan="5">Loading bookings...</td>
                         </tr>
                     </tbody>
-
                 </table>
 
             </div>
@@ -169,10 +165,10 @@
 
     </main>
 
-    <!-- Shared API Helper -->
+    <!-- Shared API Helper: load first -->
     <script src="../../api.js"></script>
 
-    <!-- Dashboard JavaScript -->
+    <!-- Dashboard JavaScript: load second -->
     <script src="admin-dashboard.js"></script>
 
 </body>
