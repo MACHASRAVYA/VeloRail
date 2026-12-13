@@ -1,53 +1,10 @@
 
-const defaultUsers = [
-    {
-        id: "USR1001",
-        name: "Arun Kumar",
-        email: "arun@gmail.com",
-        phone: "9876543210",
-        status: "ACTIVE"
-    },
-    {
-        id: "USR1002",
-        name: "Priya Sharma",
-        email: "priya@gmail.com",
-        phone: "9876543211",
-        status: "ACTIVE"
-    },
-    {
-        id: "USR1003",
-        name: "Rahul Kumar",
-        email: "rahul@gmail.com",
-        phone: "9876543212",
-        status: "INACTIVE"
-    },
-    {
-        id: "USR1004",
-        name: "Sneha R",
-        email: "sneha@gmail.com",
-        phone: "9876543213",
-        status: "ACTIVE"
-    }
-];
-
-let users;
-
-try {
-    const savedUsers = JSON.parse(
-        localStorage.getItem("adminUsers")
-    );
-
-    users = Array.isArray(savedUsers) ? savedUsers : defaultUsers;
-} catch {
-    users = defaultUsers;
-}
+const API_BASE_URL = "https://velorail-backend.onrender.com/api";
 
 const tableBody = document.getElementById("userTableBody");
 const searchInput = document.getElementById("searchUser");
 
-function saveUsers() {
-    localStorage.setItem("adminUsers", JSON.stringify(users));
-}
+let users = [];
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -59,13 +16,63 @@ function escapeHTML(value) {
     })[char]);
 }
 
+async function apiRequest(endpoint, options = {}) {
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            ...options.headers
+        }
+    });
+
+    const responseText = await response.text();
+
+    let data;
+    try {
+        data = responseText ? JSON.parse(responseText) : {};
+    } catch {
+        data = responseText;
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            typeof data === "string"
+                ? data
+                : data.message || data.error || `HTTP ${response.status}`
+        );
+    }
+
+    return data;
+}
+
+// Fetch actual passengers from backend
+async function loadUsers() {
+    tableBody.innerHTML = `
+        <tr><td colspan="6">Loading users...</td></tr>
+    `;
+
+    try {
+        users = await apiRequest("/users/admin/all");
+        displayUsers();
+    } catch (error) {
+        console.error("User loading error:", error);
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    Unable to load users: ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
 function displayUsers() {
-
     const total = users.length;
-    const active = users.filter(user =>
-        user.status === "ACTIVE"
-    ).length;
-
+    const active = users.filter(user => user.enabled).length;
     const inactive = total - active;
 
     document.getElementById("totalUsers").textContent = total;
@@ -75,9 +82,9 @@ function displayUsers() {
     const keyword = searchInput.value.trim().toLowerCase();
 
     const filteredUsers = users.filter(user =>
-        user.id.toLowerCase().includes(keyword) ||
-        user.name.toLowerCase().includes(keyword) ||
-        user.email.toLowerCase().includes(keyword)
+        String(user.userId).includes(keyword) ||
+        (user.fullName || "").toLowerCase().includes(keyword) ||
+        (user.email || "").toLowerCase().includes(keyword)
     );
 
     tableBody.innerHTML = "";
@@ -94,37 +101,33 @@ function displayUsers() {
     }
 
     filteredUsers.forEach(user => {
-        const index = users.indexOf(user);
-
-        const statusClass = user.status === "ACTIVE"
+        const statusClass = user.enabled
             ? "active-status"
             : "inactive-status";
 
-        const buttonClass = user.status === "ACTIVE"
+        const buttonClass = user.enabled
             ? "deactivate-btn"
             : "activate-btn";
 
-        const buttonText = user.status === "ACTIVE"
+        const buttonText = user.enabled
             ? "Deactivate"
             : "Activate";
 
         tableBody.innerHTML += `
             <tr>
-                <td>${escapeHTML(user.id)}</td>
-                <td>${escapeHTML(user.name)}</td>
+                <td>${escapeHTML(user.userId)}</td>
+                <td>${escapeHTML(user.fullName)}</td>
                 <td>${escapeHTML(user.email)}</td>
-                <td>${escapeHTML(user.phone)}</td>
-
+                <td>—</td>
                 <td>
                     <span class="status ${statusClass}">
-                        ${escapeHTML(user.status)}
+                        ${user.enabled ? "ACTIVE" : "INACTIVE"}
                     </span>
                 </td>
-
                 <td>
                     <button
                         class="action-btn ${buttonClass}"
-                        data-index="${index}">
+                        data-user-id="${escapeHTML(user.userId)}">
                         ${buttonText}
                     </button>
                 </td>
@@ -133,28 +136,42 @@ function displayUsers() {
     });
 }
 
-tableBody.addEventListener("click", function(event) {
-
+// Update status in the actual database
+tableBody.addEventListener("click", async function(event) {
     const button = event.target.closest(".action-btn");
-
     if (!button) return;
 
-    const index = Number(button.dataset.index);
-    const user = users[index];
+    const userId = button.dataset.userId;
+    const user = users.find(item => String(item.userId) === userId);
 
     if (!user) return;
 
-    user.status = user.status === "ACTIVE"
-        ? "INACTIVE"
-        : "ACTIVE";
+    const newStatus = !user.enabled;
 
-    saveUsers();
-    displayUsers();
+    button.disabled = true;
 
-    document.getElementById("userMessage").textContent =
-        `${user.name}'s account status updated to ${user.status}.`;
+    try {
+        await apiRequest(`/users/admin/${userId}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ enabled: newStatus })
+        });
+
+        user.enabled = newStatus;
+        displayUsers();
+
+        document.getElementById("userMessage").textContent =
+            `${user.fullName}'s account is now ${newStatus ? "ACTIVE" : "INACTIVE"}.`;
+
+    } catch (error) {
+        console.error("Status update error:", error);
+        button.disabled = false;
+
+        document.getElementById("userMessage").textContent =
+            `Could not update status: ${error.message}`;
+    }
 });
 
 searchInput.addEventListener("input", displayUsers);
 
-displayUsers();
+// Initial database load
+loadUsers();

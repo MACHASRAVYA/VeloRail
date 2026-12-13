@@ -6,9 +6,10 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 
 import com.velorail.model.User;
 import com.velorail.enums.UserRole;
@@ -41,5 +42,43 @@ public class UserController {
                 .collect(Collectors.toList());
 
         return ResponseEntity.ok(users);
+    }
+
+    // Activate or deactivate a passenger - Admin only
+    @PatchMapping("/admin/{userId}/status")
+    public ResponseEntity<Map<String, Object>> updateUserStatus(
+            @PathVariable Long userId,
+            @RequestBody Map<String, Boolean> request) {
+
+        Boolean enabled = request.get("enabled");
+
+        if (enabled == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Enabled status is required"
+            );
+        }
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"
+                ));
+
+        if (user.getRole() != UserRole.PASSENGER) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Only passenger accounts can be modified"
+            );
+        }
+
+        user.setEnabled(enabled);
+        userRepository.save(user);
+
+        return ResponseEntity.ok(Map.of(
+                "message", "User status updated successfully",
+                "userId", user.getUserId(),
+                "enabled", user.isEnabled()
+        ));
     }
 }

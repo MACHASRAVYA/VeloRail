@@ -3,6 +3,8 @@
 // VELORAIL ADMIN DASHBOARD
 // ========================================
 
+const API_BASE_URL = "https://velorail-backend.onrender.com/api";
+
 // Admin authentication
 const token = localStorage.getItem("token");
 const userRole = localStorage.getItem("userRole");
@@ -16,6 +18,39 @@ const adminName = localStorage.getItem("userName");
 
 if (adminName) {
     document.getElementById("adminName").textContent = adminName;
+}
+
+// ========================================
+// API REQUEST
+// ========================================
+
+async function apiRequest(endpoint) {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json"
+        }
+    });
+
+    const responseText = await response.text();
+
+    let data;
+    try {
+        data = responseText ? JSON.parse(responseText) : {};
+    } catch {
+        data = responseText;
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            typeof data === "string"
+                ? data
+                : data.message || `HTTP ${response.status}`
+        );
+    }
+
+    return data;
 }
 
 // Escape HTML values
@@ -46,7 +81,7 @@ async function loadDashboard() {
         const trainList = Array.isArray(trains) ? trains : [];
         const userList = Array.isArray(users) ? users : [];
 
-        // Dashboard statistics
+        // Main statistics
         document.getElementById("totalTrains").textContent =
             trainList.length;
 
@@ -56,7 +91,7 @@ async function loadDashboard() {
         document.getElementById("totalUsers").textContent =
             userList.length;
 
-        // Count waiting bookings
+        // Booking statistics
         const pendingCount = bookingList.filter(booking =>
             String(booking.bookingStatus).toUpperCase() === "WAITING"
         ).length;
@@ -64,16 +99,30 @@ async function loadDashboard() {
         document.getElementById("pendingBookings").textContent =
             pendingCount;
 
-        // Display recent bookings
+        // Passenger account statistics
+        const activeCount = userList.filter(user =>
+            user.enabled === true
+        ).length;
+
+        const inactiveCount = userList.length - activeCount;
+
+        const activeElement = document.getElementById("activeUsers");
+        const inactiveElement = document.getElementById("inactiveUsers");
+
+        if (activeElement) activeElement.textContent = activeCount;
+        if (inactiveElement) inactiveElement.textContent = inactiveCount;
+
+        // Recent bookings
         displayBookings(bookingList);
 
     } catch (error) {
         console.error("Dashboard loading error:", error);
 
-        document.getElementById("totalTrains").textContent = "--";
-        document.getElementById("totalBookings").textContent = "--";
-        document.getElementById("totalUsers").textContent = "--";
-        document.getElementById("pendingBookings").textContent = "--";
+        ["totalTrains", "totalBookings", "totalUsers", "pendingBookings",
+         "activeUsers", "inactiveUsers"].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = "--";
+        });
 
         table.innerHTML = `
             <tr>
@@ -102,10 +151,9 @@ function displayBookings(bookings) {
         return;
     }
 
-    // Sort bookings by latest date
     const recentBookings = [...bookings]
         .sort((a, b) =>
-            new Date(b.bookingDate) - new Date(a.bookingDate)
+            new Date(b.bookingDate || 0) - new Date(a.bookingDate || 0)
         )
         .slice(0, 5);
 
