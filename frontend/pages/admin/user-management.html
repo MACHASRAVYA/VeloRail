@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRail | User Management</title>
+    <link rel="stylesheet" href="user-management.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>VeloRail</h2>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="train-management.html">Train Management</a>
+            <a href="schedule-management.html">Schedule Management</a>
+            <a href="booking-management.html">Booking Management</a>
+            <a href="user-management.html" class="active">User Management</a>
+            <a href="reports.html">Reports</a>
+        </nav>
+
+        <a href="admin-login.html" class="logout">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>User Management</h1>
+                <p>View and manage registered passengers.</p>
+            </div>
+            <a href="admin-dashboard.html">Back to Dashboard</a>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total Users</p>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Active Users</p>
+                <h2 id="activeUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Inactive Users</p>
+                <h2 id="inactiveUsers">0</h2>
+            </div>
+        </section>
+
+        <section class="table-card">
+
+            <div class="table-heading">
+                <div>
+                    <h2>Registered Passengers</h2>
+                    <p>Manage passenger account information.</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchUser"
+                    placeholder="Search by name, email or ID">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Passenger Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Account Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTableBody"></tbody>
+                </table>
+            </div>
+
+            <p id="userMessage"></p>
+
+        </section>
+
+        <footer>© 2026 VeloRail Railway Management System</footer>
+
+    </main>
+
+    <script src="user-management.js"></script>
+</body>
+</html>

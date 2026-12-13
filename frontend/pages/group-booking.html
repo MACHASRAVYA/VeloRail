@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Booking | VeloRail</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🚆</span>
+            VeloRail
+        </a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="search.html">Book Tickets</a>
+            <a href="group-booking.html">Group Booking</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="seat-exchange.html">Seat Exchange</a>
+        </nav>
+
+        <a href="search.html" class="nav-button">Book Now</a>
+    </header>
+
+    <!-- Group Booking Section -->
+    <section class="group-booking-section">
+
+        <div class="section-heading">
+            <p class="tagline">TRAVEL TOGETHER</p>
+            <h2>Group Booking</h2>
+            <p>Book tickets together and enjoy exciting group discounts!</p>
+        </div>
+
+        <div class="group-container">
+
+            <div class="form-group">
+                <label for="groupTrain">Select Train</label>
+                <select id="groupTrain" required>
+                    <option value="">Choose a train</option>
+                </select>
+            </div>
+
+            <div class="passenger-heading">
+                <h3>Passenger Details</h3>
+                <button type="button" id="addPassenger" class="add-button">
+                    + Add Passenger
+                </button>
+            </div>
+
+            <div id="passengerList"></div>
+
+            <p class="group-limit">
+                Minimum 1 passenger · Maximum 6 passengers
+            </p>
+
+            <button type="button" id="calculateGroup" class="search-button">
+                Calculate Group Fare
+            </button>
+
+            <div id="groupSummary"></div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">🚆 VeloRail</div>
+        <p>Making every railway journey smarter and simpler.</p>
+        <p class="copyright">© 2026 VeloRail. All Rights Reserved.</p>
+    </footer>
+    <script src="../api.js"></script>
+    <script src="group-booking.js"></script>
+
+</body>
+</html>

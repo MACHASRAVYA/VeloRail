@@ -1,0 +1,111 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f7ff;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+h1 {
+    text-align: center;
+    color: #1769aa;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #173e63;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    color: #718096;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5e0ec;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #1769aa;
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    margin: 12px 0 20px;
+    color: #1769aa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #10558d;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.register-link a,
+.back-link {
+    color: #1769aa;
+    text-decoration: none;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}

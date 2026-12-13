@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | VeloRail</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">VeloRail</div>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="search.html">Book Tickets</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="profile.html" class="active">My Profile</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account settings.</p>
+        </div>
+
+        <section class="profile-card">
+            <div class="profile-header">
+                <div class="avatar" id="avatar">U</div>
+                <div>
+                    <h2 id="displayName">User Name</h2>
+                    <p>VeloRail Passenger</p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <h3>Personal Information</h3>
+                <button type="button" id="editButton" class="edit-btn">
+                    Edit Profile
+                </button>
+            </div>
+
+            <form id="profileForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" maxlength="10" disabled>
+                    </div>
+                </div>
+
+                <div class="form-actions" id="profileActions" hidden>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                    <button type="button" id="cancelButton" class="cancel-btn">
+                        Cancel
+                    </button>
+                </div>
+
+                <p id="profileMessage" class="message"></p>
+            </form>
+        </section>
+
+        <section class="profile-card password-card">
+            <h3>Change Password</h3>
+
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword"
+                           placeholder="Enter current password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword"
+                           placeholder="Enter new password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm new password" required>
+                </div>
+
+                <button type="submit" class="save-btn">
+                    Update Password
+                </button>
+
+                <p id="passwordMessage" class="message"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 VeloRail. All Rights Reserved.</p>
+    </footer>
+
+    <script src="profile.js"></script>
+</body>
+</html>

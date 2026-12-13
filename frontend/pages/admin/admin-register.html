@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | VeloRail</title>
+    <link rel="stylesheet" href="admin-register.css">
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="register-card">
+
+            <div class="logo">🚆 VeloRail</div>
+
+            <h2>Admin Registration</h2>
+            <p class="subtitle">Create your administrator account</p>
+
+            <form id="adminRegisterForm">
+
+                <label for="adminName">Full Name</label>
+                <input type="text" id="adminName"
+                       placeholder="Enter your full name" required>
+
+                <label for="adminEmail">Email Address</label>
+                <input type="email" id="adminEmail"
+                       placeholder="Enter your email" required>
+
+                <label for="adminPhone">Phone Number</label>
+                <input type="tel" id="adminPhone"
+                       placeholder="Enter 10-digit phone number"
+                       maxlength="10" required>
+
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword"
+                       placeholder="Create a password" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="Confirm your password" required>
+
+                <button type="submit">Register as Admin</button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+
+            <p class="login-text">
+                Already have an admin account?
+                <a href="admin-login.html">Login here</a>
+            </p>
+
+            <a href="../../index.html" class="home-link">
+                Back to Home
+            </a>
+
+        </div>
+    </div>
+
+    <script src="admin-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f7ff;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.navbar h2 {
+    color: #1769aa;
+    font-size: 26px;
+}
+
+.navbar a {
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-wrapper {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(23,105,170,0.10);
+}
+
+.register-icon {
+    width: 60px;
+    height: 60px;
+    background: #e2f1ff;
+    color: #1769aa;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    margin: 0 auto 18px;
+}
+
+.register-card h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 26px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.register-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+.register-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.register-card input:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23,105,170,0.10);
+}
+
+.register-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 23px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-card button:hover {
+    background: #12558c;
+}
+
+#registerMessage {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.login-link a {
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+}

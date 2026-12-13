@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRail | Reports</title>
+    <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>VeloRail</h2>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="train-management.html">Train Management</a>
+            <a href="schedule-management.html">Schedule Management</a>
+            <a href="booking-management.html">Booking Management</a>
+            <a href="user-management.html">User Management</a>
+            <a href="reports.html" class="active">Reports</a>
+        </nav>
+
+        <a href="admin-login.html" class="logout">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Reports and Statistics</h1>
+                <p>Overview of VeloRail railway operations.</p>
+            </div>
+            <button id="printButton">Print Report</button>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Trains</p>
+                <h2 id="totalTrains">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Schedules</p>
+                <h2 id="totalSchedules">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Bookings</p>
+                <h2 id="totalBookings">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Passengers</p>
+                <h2 id="totalPassengers">0</h2>
+            </div>
+
+        </section>
+
+        <section class="report-grid">
+
+            <div class="report-card">
+                <h2>Booking Overview</h2>
+                <p>Distribution of booking statuses</p>
+
+                <div class="chart-item">
+                    <div class="chart-label">
+                        <span>Confirmed</span>
+                        <strong id="confirmedCount">0</strong>
+                    </div>
+                    <div class="bar-background">
+                        <div class="bar confirmed-bar" id="confirmedBar"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item">
+                    <div class="chart-label">
+                        <span>Pending</span>
+                        <strong id="pendingCount">0</strong>
+                    </div>
+                    <div class="bar-background">
+                        <div class="bar pending-bar" id="pendingBar"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item">
+                    <div class="chart-label">
+                        <span>Cancelled</span>
+                        <strong id="cancelledCount">0</strong>
+                    </div>
+                    <div class="bar-background">
+                        <div class="bar cancelled-bar" id="cancelledBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <h2>Payment Overview</h2>
+                <p>Payment status of bookings</p>
+
+                <div class="payment-info">
+                    <div>
+                        <span>Paid Bookings</span>
+                        <h2 id="paidCount">0</h2>
+                    </div>
+
+                    <div>
+                        <span>Pending Payments</span>
+                        <h2 id="unpaidCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="payment-summary">
+                    <span>Payment Completion</span>
+                    <strong id="paymentPercentage">0%</strong>
+                </div>
+
+                <div class="bar-background">
+                    <div class="bar payment-bar" id="paymentBar"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="report-card">
+            <h2>Train Inventory</h2>
+            <p>Overview of trains registered in the system.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Train Number</th>
+                            <th>Train Name</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Available Seats</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="trainReportBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 VeloRail Railway Management System
+        </footer>
+
+    </main>
+    <script src="../../api.js"></script>
+    <script src="reports.js"></script>
+</body>
+</html>

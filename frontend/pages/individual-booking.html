@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Booking | VeloRail</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🚆</span>
+            VeloRail
+        </a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="search.html">Book Tickets</a>
+            <a href="group-booking.html">Group Booking</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="seat-exchange.html">Seat Exchange</a>
+        </nav>
+
+        <a href="search.html" class="nav-button">Search Trains</a>
+    </header>
+
+    <!-- Individual Booking -->
+    <section class="booking-section">
+
+        <div class="section-heading">
+            <p class="tagline">RESERVE YOUR SEAT</p>
+            <h2>Passenger Details</h2>
+            <p>Enter your details to continue with your booking.</p>
+        </div>
+
+        <div class="booking-container">
+
+            <div id="selectedTrainDetails" class="selected-train"></div>
+
+            <form id="bookingForm">
+
+                <div class="form-group">
+                    <label for="passengerName">Passenger Name</label>
+                    <input
+                        type="text"
+                        id="passengerName"
+                        placeholder="Enter your full name"
+                        required
+                        minlength="2"
+                    >
+                </div>
+                <div class="form-group">
+    <label for="passengerAge">Passenger Age</label>
+    <input
+        type="number"
+        id="passengerAge"
+        placeholder="Enter your age"
+        min="1"
+        max="120"
+        required
+    >
+</div>
+
+                <div class="form-group">
+                    <label for="passengerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="passengerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="passengerPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="passengerPhone"
+                        placeholder="Enter your phone number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="search-button">
+                    Confirm Booking
+                </button>
+
+                <button type="button" id="cancelBooking" class="cancel-button">
+                    Cancel
+                </button>
+
+            </form>
+
+            <div id="bookingConfirmation"></div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">🚆 VeloRail</div>
+        <p>Making every railway journey smarter and simpler.</p>
+        <p class="copyright">© 2026 VeloRail. All Rights Reserved.</p>
+    </footer>
+    <script src="../api.js"></script>
+    <script src="individual-booking.js"></script>
+
+</body>
+</html>

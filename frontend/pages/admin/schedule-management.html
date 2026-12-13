@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRail | Schedule Management</title>
+    <link rel="stylesheet" href="schedule-management.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>VeloRail</h2>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="train-management.html">Train Management</a>
+            <a href="schedule-management.html" class="active">Schedule Management</a>
+            <a href="booking-management.html">Booking Management</a>
+            <a href="user-management.html">User Management</a>
+            <a href="reports.html">Reports</a>
+        </nav>
+
+        <a href="admin-login.html" class="logout">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Schedule Management</h1>
+                <p>Create and manage train schedules.</p>
+            </div>
+            <a href="admin-dashboard.html">Back to Dashboard</a>
+        </header>
+
+        <section class="form-card">
+            <h2 id="formTitle">Add New Schedule</h2>
+
+            <form id="scheduleForm">
+                <input type="hidden" id="editIndex">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Select Train</label>
+                        <select id="trainSelect" required>
+                            <option value="">Select a train</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Journey Date</label>
+                        <input type="date" id="journeyDate" required>
+                    </div>
+
+                    <div>
+                        <label>Source</label>
+                        <input type="text" id="scheduleSource"
+                               placeholder="Starting station" required>
+                    </div>
+
+                    <div>
+                        <label>Destination</label>
+                        <input type="text" id="scheduleDestination"
+                               placeholder="Destination station" required>
+                    </div>
+
+                    <div>
+                        <label>Departure Time</label>
+                        <input type="time" id="scheduleDeparture" required>
+                    </div>
+
+                    <div>
+                        <label>Arrival Time</label>
+                        <input type="time" id="scheduleArrival" required>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="saveButton">
+                        Add Schedule
+                    </button>
+
+                    <button type="button" id="cancelButton" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+
+                <p id="formMessage"></p>
+            </form>
+        </section>
+
+        <section class="table-card">
+            <div class="table-heading">
+                <h2>All Schedules</h2>
+                <input type="date" id="searchDate">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Train Number</th>
+                            <th>Train Name</th>
+                            <th>Journey Date</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>© 2026 VeloRail Railway Management System</footer>
+
+    </main>
+    <script src="../../api.js"></script>
+    <script src="schedule-management.js"></script>
+</body>
+</html>

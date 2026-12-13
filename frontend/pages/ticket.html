@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ticket | VeloRail</title>
+    <link rel="stylesheet" href="ticket.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">🚆 VeloRail</div>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="search.html">Book Tickets</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+    </header>
+
+    <main class="ticket-container">
+
+        <div class="page-heading">
+            <h1>Your Journey Ticket</h1>
+            <p>Keep this ticket handy for your journey.</p>
+        </div>
+
+        <div id="ticketContent">
+            <div class="loading">Loading ticket details...</div>
+        </div>
+
+        <div id="ticketActions" class="ticket-actions" hidden>
+
+            <button type="button" id="downloadButton">
+                Download Ticket (PDF)
+            </button>
+
+            <button type="button" id="printButton">
+                Print Ticket
+            </button>
+
+            <a href="my-bookings.html" class="back-button">
+                Back to My Bookings
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 VeloRail. All Rights Reserved.</p>
+    </footer>
+
+    <!-- API helper -->
+    <script src="../api.js"></script>
+
+    <!-- PDF generation library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Ticket functionality -->
+     <script src="../api.js"></script>
+    <script src="ticket.js"></script>
+
+</body>
+</html>

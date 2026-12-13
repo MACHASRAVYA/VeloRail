@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | VeloRail</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🚆</span>
+            VeloRail
+        </a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="search.html">Book Tickets</a>
+            <a href="group-booking.html">Group Booking</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="seat-exchange.html">Seat Exchange</a>
+        </nav>
+
+        <a href="search.html" class="nav-button">Book Now</a>
+    </header>
+
+    <!-- My Bookings Section -->
+    <section class="my-bookings-section">
+
+        <div class="section-heading">
+            <p class="tagline">YOUR JOURNEY DETAILS</p>
+            <h2>My Bookings</h2>
+            <p>View and manage your railway reservations.</p>
+        </div>
+
+        <div class="my-bookings-container">
+
+            <div class="booking-search">
+                <label for="bookingSearchId">
+                    Enter Booking ID or Group Code
+                </label>
+
+                <input
+                    type="text"
+                    id="bookingSearchId"
+                    placeholder="Example: VR123456 or VRG12345678"
+                >
+
+                <button type="button" id="findBooking" class="search-button">
+                    Find Booking
+                </button>
+            </div>
+
+            <div id="myBookingResults"></div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">🚆 VeloRail</div>
+        <p>Making every railway journey smarter and simpler.</p>
+        <p class="copyright">© 2026 VeloRail. All Rights Reserved.</p>
+    </footer>
+    <script src="../api.js"></script>
+    <script src="my-bookings.js"></script>
+
+</body>
+</html>

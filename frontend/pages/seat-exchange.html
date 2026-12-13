@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Exchange | VeloRail</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🚆</span>
+            VeloRail
+        </a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="search.html">Book Tickets</a>
+            <a href="group-booking.html">Group Booking</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="seat-exchange.html">Seat Exchange</a>
+        </nav>
+
+        <a href="search.html" class="nav-button">Book Now</a>
+    </header>
+
+    <!-- Seat Exchange Section -->
+    <section class="seat-exchange-section">
+
+        <div class="exchange-container">
+
+            <h2>Seat Exchange</h2>
+
+            <p class="section-description">
+                Request to exchange your seat with another passenger.
+                Both passengers must have confirmed bookings on the same train.
+            </p>
+
+            <!-- Request Seat Exchange -->
+            <div class="exchange-card">
+
+                <h3>Request Seat Exchange</h3>
+
+                <form id="exchangeForm">
+
+                    <label for="exchangeBookingId">
+                        Your Booking ID
+                    </label>
+
+                    <input
+                        type="number"
+                        id="exchangeBookingId"
+                        placeholder="Enter your booking ID"
+                        min="1"
+                        required
+                    >
+
+                    <label for="targetBookingId">
+                        Other Passenger's Booking ID
+                    </label>
+
+                    <input
+                        type="number"
+                        id="targetBookingId"
+                        placeholder="Enter the other passenger's booking ID"
+                        min="1"
+                        required
+                    >
+
+                    <p class="section-description">
+                        Enter the two booking IDs. The system will verify
+                        that both bookings are confirmed and belong to
+                        the same train.
+                    </p>
+
+                    <button type="submit" id="submitExchangeButton">
+                        Submit Exchange Request
+                    </button>
+
+                </form>
+
+                <div id="exchangeMessage"></div>
+
+            </div>
+
+            <!-- My Exchange Requests -->
+            <div class="exchange-card">
+
+                <h3>My Exchange Requests</h3>
+
+                <div id="myExchangeRequests">
+                    <p>Loading your requests...</p>
+                </div>
+
+            </div>
+
+            <!-- Incoming Requests -->
+            <div class="exchange-card">
+
+                <h3>Incoming Exchange Requests</h3>
+
+                <div id="incomingExchangeRequests">
+                    <p>Loading incoming requests...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">🚆 VeloRail</div>
+        <p>Making every railway journey smarter and simpler.</p>
+        <p class="copyright">© 2026 VeloRail. All Rights Reserved.</p>
+    </footer>
+
+    <!-- API helper must load before the page JavaScript -->
+    <script src="../api.js"></script>
+    <script src="seat-exchange.js"></script>
+
+</body>
+</html>

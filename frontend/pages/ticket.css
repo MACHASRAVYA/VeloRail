@@ -1,0 +1,282 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f9ff;
+    color: #263449;
+}
+
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #1769aa;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #455468;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #1769aa;
+}
+
+.ticket-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: #173e63;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #718096;
+}
+
+.ticket {
+    background: white;
+    border: 1px solid #dce8f3;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.ticket-header {
+    background: #eaf5ff;
+    padding: 24px;
+    border-bottom: 2px dashed #b8d6ef;
+}
+
+.ticket-header h2 {
+    color: #1769aa;
+    margin-bottom: 8px;
+}
+
+.ticket-header p {
+    color: #52677d;
+    font-size: 14px;
+}
+
+.ticket-body {
+    padding: 28px;
+}
+
+.ticket-section {
+    margin-bottom: 25px;
+}
+
+.ticket-section h3 {
+    color: #1769aa;
+    font-size: 16px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.detail-label {
+    display: block;
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 6px;
+}
+
+.detail-value {
+    font-size: 15px;
+    font-weight: bold;
+    color: #263449;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e6f7ed;
+    color: #16834a;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.pending {
+    background: #fff4db;
+    color: #9a6700;
+}
+
+.status.cancelled {
+    background: #fde8e8;
+    color: #c53030;
+}
+
+.passenger-list {
+    padding-left: 22px;
+    line-height: 1.9;
+}
+
+.fare-box {
+    background: #f5f9ff;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.fare-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 15px;
+}
+
+.fare-row.total {
+    border-top: 1px solid #dce8f3;
+    padding-top: 12px;
+    font-weight: bold;
+    color: #1769aa;
+}
+
+.ticket-note {
+    background: #f8fbff;
+    padding: 15px;
+    border-left: 4px solid #1769aa;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ticket-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.ticket-actions button,
+.back-button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    background: #1769aa;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.ticket-actions button:hover,
+.back-button:hover {
+    background: #10558d;
+}
+
+.loading,
+.error-message {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    color: #64748b;
+}
+
+.error-message {
+    color: #c53030;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: white;
+    color: #718096;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .ticket-body {
+        padding: 20px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .navbar,
+    .page-heading,
+    .ticket-actions,
+    footer {
+        display: none !important;
+    }
+
+    .ticket-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .ticket {
+        box-shadow: none;
+        border: 1px solid #aaa;
+    }
+
+    .ticket-header {
+        background: #eaf5ff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .ticket {
+        break-inside: avoid;
+    }
+}
