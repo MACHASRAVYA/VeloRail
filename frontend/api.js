@@ -19,11 +19,35 @@ async function apiRequest(endpoint, options = {}) {
             }
         });
 
-        const data = await response.json().catch(() => null);
+        // Read backend response
+        const responseText = await response.text();
 
+        let data = null;
+
+        try {
+            data = responseText ? JSON.parse(responseText) : null;
+        } catch {
+            data = responseText;
+        }
+
+        // Detailed error handling
         if (!response.ok) {
+            console.error("========== BACKEND ERROR ==========");
+            console.error("Endpoint:", endpoint);
+            console.error("Status:", response.status);
+            console.error("Response:", data);
+            console.error("===================================");
+
+            const errorMessage =
+                typeof data === "string"
+                    ? data
+                    : data?.message ||
+                      data?.error ||
+                      JSON.stringify(data) ||
+                      `Request failed: ${response.status}`;
+
             throw new Error(
-                data?.message || `Request failed: ${response.status}`
+                `HTTP ${response.status}: ${errorMessage}`
             );
         }
 
