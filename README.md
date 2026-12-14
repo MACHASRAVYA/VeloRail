@@ -44,11 +44,10 @@ Frontend can still be served using Live Server or deployed as a static site.
 - POST `/api/payments/{bookingId}/demo-success`
 
 ## Member task split
-### Member 1 – Foundation
+### Member 1 – frontend and deployment
 Owns Train, Booking, repositories, RailwayService and train/booking endpoints. Deliver train search, seat allocation, cancellation and FIFO waitlist promotion.
-### Member 2 – Group and payment
+### Member 2 – backend and database connection
 Owns GroupService and group booking API. Reuses RailwayService.book(). Deliver group code, passenger list, equal split, group discount and simulated payment status.
-### Member 3 – Smart passenger features
 Owns SeatExchange, ExchangeService and exchange endpoints. Reuses Booking entity. Deliver request, mutual acceptance/rejection and seat swap. Test waiting-list promotion with Member 1.
 ### All members
 Frontend integration, API testing, Docker, deployment, README and presentation.
